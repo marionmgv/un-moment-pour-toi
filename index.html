@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un moment pour toi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#072a35;--deep:#041c24;--band:#0d3d4a;--ink:#f3eee6;--soft:#b9d3d3;--salt:#f4b9a3;--foam:#8fd9cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,6vw,44px)}
+section{padding:56px 18px}.wrap{max-width:1000px;margin:0 auto}
+.lead{color:var(--soft);max-width:60ch;margin:10px 0 28px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--salt);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;min-height:62vh;display:grid;align-items:end;padding:0 18px 48px;background:linear-gradient(#0b4656,#072a35)}
+#sea{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;width:100%}
+header p.k{color:var(--salt);margin:0 0 6px;font-size:16px}
+header h1{font-size:clamp(42px,10vw,76px)}
+header p.m{color:var(--soft);max-width:46ch;margin:14px 0 0}
+</style>
+<header>
+<canvas id="sea" aria-hidden="true"></canvas>
+<div class="wrap">
+<p class="k">Joyeux Noël</p>
+<h1>Un moment pour toi</h1>
+<p class="m">Verse quelques sels dans l'eau chaude, mets ton téléphone à portée de main, et laisse-toi porter : la mer, ta respiration, et rien d'autre.</p>
+</div>
+</header>
+
+<style>
+#breath{background:var(--deep)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:760px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.stage{display:grid;place-items:center;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto;position:relative}
+.ring{position:absolute;inset:4%;border-radius:50%;border:1px solid #8fd9cf55}
+#orb{width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff0e6,#4fb3ab 45%,#14606a);box-shadow:0 0 80px #4fb3ab66;transform:scale(.55);transition-property:transform;transition-timing-function:ease-in-out;display:grid;place-items:center;text-align:center;color:#05242c}
+#orb b{display:block;font:400 clamp(24px,5vw,34px) Marcellus,serif}
+#orb span{font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.pill{border:1px solid #8fd9cf66;background:transparent;border-radius:999px;padding:10px 18px;min-height:44px}
+.pill[aria-pressed=true]{background:var(--foam);color:#05242c;border-color:var(--foam)}
+.go{background:var(--salt);color:#3a1a10;border:0;border-radius:999px;padding:14px 30px;font-weight:500;min-height:48px}
+.desc{color:var(--soft);font-size:16px;margin:0 0 22px}
+</style>
+<section id="breath">
+<div class="wrap bgrid">
+<div>
+<h2>Respirer</h2>
+<p class="lead">Suis le cercle : il gonfle quand tu inspires, il se vide quand tu expires. Quelques minutes suffisent pour sentir le corps ralentir.</p>
+<div class="pills" id="bpat"></div>
+<p class="desc" id="bdesc"></p>
+<button class="go" id="bgo">Commencer</button>
+</div>
+<div class="stage"><div class="ring"></div><div id="orb"><div><b id="bword">Prête ?</b><span id="bcount"></span></div></div></div>
+</div>
+</section>
+
+<style>
+.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.snd{background:var(--band);border-radius:18px;padding:18px;display:grid;gap:12px;border:1px solid transparent}
+.snd.on{border-color:var(--foam);background:#11505f}
+.snd button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:0;text-align:left;min-height:44px;width:100%}
+.snd h3{font-size:24px}
+.snd small{display:block;color:var(--soft);font-size:14px}
+.dot{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--foam);display:grid;place-items:center}
+.on .dot{background:var(--foam)}
+.dot svg{width:18px;height:18px;fill:none;stroke:var(--foam);stroke-width:2;stroke-linecap:round}.on .dot svg{stroke:#05242c}
+input[type=range]{width:100%;accent-color:var(--salt);height:28px}
+.timer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px;color:var(--soft)}
+select{background:var(--band);border:1px solid #8fd9cf66;border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+#stopall{background:none;border:1px solid #f4b9a399;color:var(--salt);border-radius:999px;padding:10px 18px;min-height:44px}
+</style>
+<section id="sons">
+<div class="wrap">
+<h2>Écouter</h2>
+<p class="lead">De vrais enregistrements de nature, qui tournent en boucle sans coupure. Tu peux en mélanger plusieurs et régler chacun.</p>
+<div class="sounds" id="slist"></div>
+<div class="timer">
+<label for="tsel">Arrêt en douceur :</label>
+<select id="tsel"><option value="0">jamais</option><option value="10">après 10 min</option><option value="20">après 20 min</option><option value="30">après 30 min</option><option value="45">après 45 min</option></select>
+<span id="tleft"></span>
+<button id="stopall">Tout arrêter</button>
+</div>
+</div>
+</section>
+
+<style>
+#medit{background:var(--deep)}
+.mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.med{background:var(--band);border:0;border-radius:18px;padding:20px;text-align:left;display:grid;gap:6px;min-height:44px}
+.med h3{font-size:24px}.med span{color:var(--soft);font-size:15px}.med em{font-style:normal;color:var(--salt);font-size:14px}
+#player{display:none;margin-top:26px;background:linear-gradient(135deg,#11505f,#0b3a46);border-radius:22px;padding:28px 22px}
+#player.show{display:block}
+#ptitle{color:var(--salt);margin:0 0 10px;font-size:16px}
+#pline{font:400 clamp(28px,5vw,40px)/1.2 Marcellus,serif;margin:0}
+#pnote{color:var(--soft);margin:8px 0 0}
+.med.on{outline:2px solid var(--foam)}
+#pnext{background:none;border:1px solid #8fd9cf66;border-radius:999px;padding:10px 20px;min-height:44px}
+.pbar{height:4px;background:#ffffff22;border-radius:4px;margin:20px 0;overflow:hidden}
+#pfill{height:100%;width:0;background:var(--foam);transition:width .6s}
+.prow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prow label{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:15px;min-height:44px}
+.prow input[type=checkbox]{width:20px;height:20px;accent-color:var(--salt)}
+#pstop{background:none;border:1px solid #f4b9a399;color:var(--salt);border-radius:999px;padding:10px 20px;min-height:44px}
+</style>
+<section id="medit">
+<div class="wrap">
+<h2>Musique</h2>
+<p class="lead">De grandes pages de musique classique, toutes lentes et apaisantes. Elles peuvent s'enchaîner toutes seules, avec ou sans la mer en fond.</p>
+<div class="mlist" id="mlist"></div>
+<div id="player" >
+<p id="ptitle"></p>
+<p id="pline"></p>
+<p id="pnote"></p>
+<div class="pbar"><div id="pfill"></div></div>
+<div class="prow">
+<button id="ppause" class="go">Pause</button>
+<button id="pnext">Suivant</button>
+<button id="pstop">Arrêter</button>
+<label><input type="checkbox" id="pwaves"> Vagues en fond</label>
+<label><input type="checkbox" id="pchain" checked> Enchaîner</label>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+footer{padding:44px 18px 60px;color:var(--soft);font-size:16px}
+footer ul{padding-left:20px;margin:12px 0 0;max-width:62ch}
+footer h3{font-size:24px;color:var(--ink)}
+</style>
+<footer>
+<div class="wrap">
+<h3>Pour un vrai moment de calme</h3>
+<ul>
+<li>Mets des écouteurs, ou pose le téléphone hors de l'eau, volume doux.</li>
+<li>Active le mode « Ne pas déranger » pour éviter les notifications.</li>
+<li>Une poignée de sels dans un bain chaud, 15 à 20 minutes : c'est déjà beaucoup.</li>
+</ul>
+<p style="margin-top:28px">Avec toute ma tendresse, joyeux Noël.</p>
+<p style="font-size:13px;margin-top:36px;opacity:.8">Sons : vagues (Luftrum), pluie (alex36917), sous licence CC BY via Freesound ; feu, ruisseau, oiseaux, grillons du domaine public / CC0, via le projet Blanket. Musique : œuvres du domaine public (Bach, Haendel), partitions du corpus music21, interprétées avec la banque de sons MuseScore General (licence MIT).</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- vagues animées ---------- */
+const cv=$('sea'),cx=cv.getContext('2d');let W=0,H=0;
+const fit=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
+const seaRO=new ResizeObserver(()=>{fit();if(RM)draw(0)});seaRO.observe(cv);
+const layers=[[.30,.022,.6,'#14606a'],[.42,.016,.45,'#1a7680'],[.55,.012,.35,'#2b8f92'],[.70,.009,.25,'#4fb3ab']];
+function draw(t){cx.clearRect(0,0,W,H);
+ layers.forEach(([y,k,sp,c],i)=>{cx.beginPath();cx.moveTo(0,H);
+  for(let x=0;x<=W;x+=8){const yy=H*y+Math.sin(x*k+t*sp/1000+i)*14+Math.sin(x*k*.5-t*sp/1700)*10;cx.lineTo(x,yy)}
+  cx.lineTo(W,H);cx.closePath();cx.globalAlpha=.55;cx.fillStyle=c;cx.fill()});
+ cx.globalAlpha=1}
+function loop(t){draw(t);requestAnimationFrame(loop)}
+fit();RM?draw(0):requestAnimationFrame(loop);
+
+/* ---------- respiration ---------- */
+const PAT={
+ coh:{n:'Cohérence cardiaque',d:'5 secondes pour inspirer, 5 pour expirer. Idéal 5 minutes, trois fois par jour.',p:[['Inspire',5],['Expire',5]]},
+ car:{n:'Respiration carrée',d:'4 temps : inspire, garde, expire, garde. Calme les pensées qui tournent.',p:[['Inspire',4],['Garde',4],['Expire',4],['Garde',4]]},
+ som:{n:'4-7-8 sommeil',d:'Inspire 4, garde 7, expire longuement 8. Parfait avant de dormir.',p:[['Inspire',4],['Garde',7],['Expire',8]]}};
+let pat='coh',bOn=false,bT=0,cT=0;
+const bp=$('bpat');
+bp.innerHTML=Object.entries(PAT).map(([k,v])=>`<button class="pill" data-k="${k}" aria-pressed="${k===pat}">${v.n}</button>`).join('');
+const setPat=k=>{pat=k;bp.querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('bdesc').textContent=PAT[k].d};
+bp.addEventListener('click',e=>{const b=e.target.closest('.pill');if(b){setPat(b.dataset.k);if(bOn){stopB();startB()}}});
+setPat(pat);
+const orb=$('orb');
+function phase(i){const st=PAT[pat].p,[w,s]=st[i%st.length];
+ $('bword').textContent=w;let c=s;$('bcount').textContent=c;
+ orb.style.transitionDuration=s+'s';
+ if(w==='Inspire')orb.style.transform='scale(1)';else if(w==='Expire')orb.style.transform='scale(.55)';
+ clearInterval(cT);cT=setInterval(()=>{c--;if(c>0)$('bcount').textContent=c},1000);
+ bT=setTimeout(()=>phase(i+1),s*1000)}
+function startB(){bOn=true;$('bgo').textContent='Arrêter';phase(0)}
+function stopB(){bOn=false;clearTimeout(bT);clearInterval(cT);$('bgo').textContent='Commencer';$('bword').textContent='Prête ?';$('bcount').textContent='';orb.style.transitionDuration='2s';orb.style.transform='scale(.55)'}
+$('bgo').addEventListener('click',()=>bOn?stopB():startB());
+
+/* ---------- sons enregistrés ---------- */
+let ctx,master;const BUF={};
+function ac(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}
+ if(ctx.state==='suspended')ctx.resume();return ctx}
+const load=k=>BUF[k]||(BUF[k]=fetch(k+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>ctx.decodeAudioData(b,ok,ko))));
+const XF=3;
+function loopPlay(buf,out){let alive=true,tm=0,cur=[];
+ const next=first=>{if(!alive)return;const t=ctx.currentTime+.05,s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf;s.connect(g).connect(out);
+  g.gain.setValueAtTime(first?1:0,t);if(!first)g.gain.linearRampToValueAtTime(1,t+XF);
+  const end=t+buf.duration-.1;g.gain.setValueAtTime(1,end-XF);g.gain.linearRampToValueAtTime(0,end);
+  s.start(t);s.stop(end+.05);cur.push(s);if(cur.length>3)cur.shift();
+  tm=setTimeout(()=>next(false),(buf.duration-.1-XF)*1000)};
+ next(true);return()=>{alive=false;clearTimeout(tm);cur.forEach(s=>{try{s.stop()}catch(e){}})}}
+const SND=[
+ ['vagues','Vagues','La mer qui va et vient','<path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>'],
+ ['pluie','Pluie douce','Une averse derrière la fenêtre','<path d="M8 3v6M14 5v6M11 13v6M17 13v6M5 13v6"/>'],
+ ['feu','Feu de cheminée','Bois qui crépite, soir d\u2019hiver','<path d="M12 2c3 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 3 3 3 3-5z"/>'],
+ ['ruisseau','Ruisseau','L\u2019eau claire sur les pierres','<path d="M4 6c3 0 3 3 6 3s3-3 6-3 4 2 4 2M4 13c3 0 3 3 6 3s3-3 6-3 4 2 4 2"/>'],
+ ['oiseaux','Oiseaux','Un matin dans les bois','<path d="M3 13c3-4 6-4 9 0 3-4 6-4 9 0"/>'],
+ ['grillons','Nuit d\u2019été','Les grillons sous les étoiles','<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z"/>']];
+const S={};
+$('slist').innerHTML=SND.map(([k,n,d,ic])=>`<div class="snd" id="c-${k}"><button data-k="${k}" aria-pressed="false"><span><h3>${n}</h3><small>${d}</small></span><span class="dot"><svg viewBox="0 0 24 24">${ic}</svg></span></button><input type="range" id="v-${k}" min="0" max="100" value="70" aria-label="Volume ${n}"></div>`).join('');
+const lvl=k=>{const v=$('v-'+k).value/100;return v*v};
+async function on(k){if(S[k])return;ac();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(1,ctx.currentTime,.3);
+ const v=ctx.createGain();v.gain.value=0;v.connect(master);S[k]={v,stop:()=>{}};ui(k,'…');
+ try{const buf=await load(k);if(!S[k]||S[k].v!==v)return;S[k].stop=loopPlay(buf,v);v.gain.setTargetAtTime(lvl(k),ctx.currentTime,.8);ui(k)}
+ catch(e){delete S[k];ui(k)}armTimer()}
+function off(k){const s=S[k];if(!s)return;delete S[k];s.v.gain.setTargetAtTime(0,ctx.currentTime,.4);setTimeout(()=>{s.stop();s.v.disconnect()},2500);ui(k)}
+function ui(k){const c=$('c-'+k);c.classList.toggle('on',!!S[k]);c.querySelector('button').setAttribute('aria-pressed',!!S[k])}
+$('slist').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){const k=b.dataset.k;S[k]?off(k):on(k)}});
+$('slist').addEventListener('input',e=>{const k=e.target.id.slice(2);if(S[k])S[k].v.gain.setTargetAtTime(lvl(k),ctx.currentTime,.1)});
+const allOff=()=>Object.keys(S).forEach(off);
+$('stopall').addEventListener('click',()=>{allOff();clearTimer()});
+
+/* minuteur */
+let tEnd=0,tIv=0;
+function clearTimer(){clearInterval(tIv);tEnd=0;$('tleft').textContent=''}
+function armTimer(){const m=+$('tsel').value;if(!m){clearTimer();return}if(tEnd)return;tEnd=Date.now()+m*60000;clearInterval(tIv);tIv=setInterval(tick,1000);tick()}
+function tick(){const r=tEnd-Date.now();
+ if(!Object.keys(S).length){clearTimer();return}
+ if(r<=0){master.gain.setTargetAtTime(0,ctx.currentTime,8);clearTimer();setTimeout(allOff,30000);return}
+ const mm=Math.floor(r/60000),ss=Math.floor(r%60000/1000);$('tleft').textContent=`encore ${mm} min ${String(ss).padStart(2,'0')}`}
+$('tsel').addEventListener('change',()=>{clearTimer();if(Object.keys(S).length)armTimer()});
+
+/* ---------- musique classique ---------- */
+const MUS=[
+ {k:'bach-prelude',t:'Prélude en do majeur',c:'Jean-Sébastien Bach',i:'Piano',d:'2 min 40',n:'Des arpèges qui coulent comme de l\u2019eau, sans jamais se presser.'},
+ {k:'haendel-lascia',t:'Lascia ch\u2019io pianga',c:'Georg Friedrich Haendel',i:'Violoncelle et piano',d:'4 min 40',n:'Une mélodie lente et tendre, à écouter les yeux fermés.'},
+ {k:'bach-chorals',t:'Trois chorals',c:'Jean-Sébastien Bach',i:'Cordes',d:'3 min 50',n:'Des accords amples et paisibles, comme une respiration.'}];
+$('mlist').innerHTML=MUS.map(m=>`<button class="med" data-k="${m.k}"><em>${m.d} · ${m.i}</em><h3>${m.t}</h3><span>${m.c}</span></button>`).join('');
+const au=new Audio();au.preload='auto';let cur=-1,mWaves=false;
+const BL={};const blob=k=>BL[k]||(BL[k]=fetch(k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)));
+const SIL=(()=>{const n=800,b=new ArrayBuffer(44+n),d=new DataView(b),w=(o,t)=>[...t].forEach((c,j)=>d.setUint8(o+j,c.charCodeAt(0)));w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);for(let j=0;j<n;j++)d.setUint8(44+j,128);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
+let tok=0;
+async function play(i){cur=i;const m=MUS[i],my=++tok;
+ au.src=SIL;au.play().catch(()=>{});
+ $('player').classList.add('show');$('ptitle').textContent=m.c+' · '+m.i;$('pline').textContent=m.t;$('pnote').textContent=m.n;$('pfill').style.width='0';
+ document.querySelectorAll('.med').forEach(b=>b.classList.toggle('on',b.dataset.k===m.k));
+ if($('pwaves').checked&&!S.vagues){on('vagues');mWaves=true}
+ if(S.vagues&&ctx)S.vagues.v.gain.setTargetAtTime(lvl('vagues')*.4,ctx.currentTime,1);
+ $('ppause').textContent='Chargement…';
+ try{const u=await blob(m.k);if(my!==tok)return;au.src=u;au.currentTime=0;await au.play();$('ppause').textContent='Pause'}
+ catch(e){if(my===tok){$('ppause').textContent='Réessayer';$('pnote').textContent='La lecture n\u2019a pas pu démarrer. Touche « Réessayer ».'}}}
+au.addEventListener('timeupdate',()=>{if(au.src!==SIL&&au.duration)$('pfill').style.width=(au.currentTime/au.duration*100)+'%'});
+au.addEventListener('ended',()=>{if(au.src===SIL)return;if($('pchain').checked&&cur<MUS.length-1)play(cur+1);else{$('ppause').textContent='Réécouter';if(mWaves)setTimeout(()=>{if(au.paused&&mWaves){off('vagues');mWaves=false}},20000)}});
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('.med');if(b)play(MUS.findIndex(m=>m.k===b.dataset.k))});
+$('ppause').addEventListener('click',()=>{if(au.ended||!au.src.startsWith('blob:')||$('ppause').textContent==='Réessayer'){play(cur);return}if(au.paused){au.play();$('ppause').textContent='Pause'}else{au.pause();$('ppause').textContent='Reprendre'}});
+$('pnext').addEventListener('click',()=>play((cur+1)%MUS.length));
+$('pstop').addEventListener('click',()=>{au.pause();$('player').classList.remove('show');document.querySelectorAll('.med').forEach(b=>b.classList.remove('on'));if(mWaves){off('vagues');mWaves=false}else if(S.vagues&&ctx)S.vagues.v.gain.setTargetAtTime(lvl('vagues'),ctx.currentTime,1)});
+$('pwaves').addEventListener('change',e=>{if(!$('player').classList.contains('show'))return;if(e.target.checked&&!S.vagues){on('vagues');mWaves=true}else if(!e.target.checked&&mWaves){off('vagues');mWaves=false}});
+}
+</script>
+</body>
+</html>
